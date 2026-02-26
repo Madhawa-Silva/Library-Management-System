@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="753.0" prefWidth="1113.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardController">
+   <children>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#dee7ee" height="753.0" stroke="TRANSPARENT" strokeType="INSIDE" width="212.0" />
+      <JFXButton fx:id="btnMembers" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="7.0" layoutX="20.0" layoutY="238.0" onAction="#btnMembersOnAction" prefHeight="35.0" prefWidth="173.0" style="-fx-background-color: #26262c;" stylesheets="@../css/style.css" text="Members" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="16.0" />
+         </font>
+         <graphic>
+            <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" styleClass="my-icon">
+               <image>
+                  <Image url="@../img/icons/members.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </JFXButton>
+      <JFXButton fx:id="btnBooks" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="7.0" layoutX="20.0" layoutY="332.0" onAction="#btnBooksOnAction" prefHeight="35.0" prefWidth="173.0" style="-fx-background-color: #26262c;" stylesheets="@../css/style.css" text="Books" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="16.0" />
+         </font>
+         <graphic>
+            <ImageView fitHeight="21.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true" styleClass="my-icon-books">
+               <image>
+                  <Image url="@../img/icons/book.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </JFXButton>
+      <JFXButton fx:id="btnRentals" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="7.0" layoutX="20.0" layoutY="429.0" onAction="#btnRentalsOnAction" prefHeight="35.0" prefWidth="173.0" style="-fx-background-color: #26262c;" stylesheets="@../css/style.css" text="Rentals" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="16.0" />
+         </font>
+         <graphic>
+            <ImageView fitHeight="26.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true" styleClass="my-icon-rentals">
+               <image>
+                  <Image url="@../img/icons/rental.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </JFXButton>
+      <ImageView blendMode="MULTIPLY" fitHeight="133.0" fitWidth="183.0" layoutX="15.0" layoutY="-14.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../img/images/logo.png" />
+         </image>
+      </ImageView>
+      <AnchorPane fx:id="rootPane" layoutX="212.0" prefHeight="753.0" prefWidth="901.0" />
+   </children>
+</AnchorPane>

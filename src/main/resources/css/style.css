@@ -1,0 +1,32 @@
+.button {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 65;
+    -fx-graphic-text-gap: ;
+}
+
+.my-icon {
+    -fx-translate-x: -70px;
+}
+
+.my-icon-books {
+    -fx-translate-x: -58px;
+}
+
+.my-icon-rentals {
+    -fx-translate-x: -62px;
+}
+
+.my-icon-add {
+    -fx-translate-x: -30px;
+}
+
+.my-icon-addText {
+    -fx-padding: 0 0 0 30;
+}
+
+.my-icon-Search {
+    -fx-translate-x: -0px;
+}
+
+
+
