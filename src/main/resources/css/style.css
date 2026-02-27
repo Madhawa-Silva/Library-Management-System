@@ -17,7 +17,11 @@
 }
 
 .my-icon-add {
-    -fx-translate-x: -30px;
+    -fx-translate-x: -25px;
+}
+
+.my-icon-delete {
+    -fx-translate-x: -35px;
 }
 
 .my-icon-addText {
@@ -28,5 +32,10 @@
     -fx-translate-x: -0px;
 }
 
+
+.table-view .scroll-bar:horizontal {
+    -fx-opacity: 0;
+    -fx-padding: -7;
+}
 
 
