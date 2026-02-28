@@ -71,7 +71,7 @@
             <Image url="@../img/icons/address.png" />
          </image>
       </ImageView>
-      <ImageView fitHeight="20.0" fitWidth="18.0" layoutX="393.0" layoutY="344.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="25.0" fitWidth="18.0" layoutX="394.0" layoutY="342.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../img/icons/age.png" />
          </image>

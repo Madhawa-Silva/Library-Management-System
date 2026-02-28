@@ -43,4 +43,23 @@ public class MemberServiceImpl implements MemberService {
         }
         return 0;
     }
+
+    public String getLastMemberId(){
+        return memberRepository.getLastMemberId();
+    }
+
+    public String generateMemberId(){
+        String lastMemberId = getLastMemberId();
+
+        if(lastMemberId == null || lastMemberId.isEmpty()){
+            return "M001";
+        }
+
+        int id = Integer.parseInt(lastMemberId.substring(1));
+        id++;
+
+        String newMemberId = String.format("M%03d",id);
+        return  newMemberId;
+
+    }
 }

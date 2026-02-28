@@ -1,5 +1,5 @@
 package utill;
 
 public enum ServiceType {
-    MEMBER;
+    MEMBER , BOOK;
 }

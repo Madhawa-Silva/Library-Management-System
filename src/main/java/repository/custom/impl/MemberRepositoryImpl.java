@@ -99,4 +99,20 @@ public class MemberRepositoryImpl implements MemberRepository {
             throw new RuntimeException(e);
         }
     }
+
+    @Override
+    public String getLastMemberId() {
+        try {
+            ResultSet resultSet = CrudUtil.execute("SELECT MemberId FROM member ORDER BY MemberId DESC LIMIT 1;");
+            if(resultSet.next()){
+                String lastId = resultSet.getString(1);
+                return lastId;
+            }
+
+            return null;
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

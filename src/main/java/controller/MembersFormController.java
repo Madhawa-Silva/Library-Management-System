@@ -117,6 +117,7 @@ public class MembersFormController {
             alert.show();
             loadTable();
             clearFields();
+            txtMemberId.setText(serviceType.generateMemberId());
         }else {
             new Alert(Alert.AlertType.WARNING,"Member Not Added.").show();
         }
@@ -128,6 +129,7 @@ public class MembersFormController {
     @FXML
     void btnClearFormOnAction(ActionEvent event) {
         clearFields();
+        txtMemberId.setText(serviceType.generateMemberId());
 
     }
 
@@ -176,7 +178,10 @@ public class MembersFormController {
     }
 
     public void initialize(){
+
         txtAge.setEditable(false);
+        txtMemberId.setEditable(false);
+        txtMemberId.setText(serviceType.generateMemberId());
 
         colMemId.setCellValueFactory(new PropertyValueFactory<>("memberId"));
         colMemName.setCellValueFactory(new PropertyValueFactory<>("name"));
@@ -199,7 +204,7 @@ public class MembersFormController {
             Member member = serviceType.searchMemberById(((memberTM)newValue).getMemberId());
             txtSearchById.setText(member.getMemberId());
             lblName.setText(member.getName());
-            lblAge.setText(String.valueOf(serviceType.getAge(member.getDob())));
+            lblAge.setText(String.valueOf(serviceType.getAge(member.getDob()))+" Years");
             lblTelephone.setText(String.valueOf("+94 "+member.getTelephone()));
             lblAddress.setText(member.getAddress());
 
@@ -229,10 +234,10 @@ public class MembersFormController {
 
     public void clearSearchFields(){
         txtSearchById.setText("");
-        lblName.setText("");
-        lblAge.setText("");
-        lblTelephone.setText("");
-        lblAddress.setText("");
+        lblName.setText("Name");
+        lblAge.setText("Age");
+        lblTelephone.setText("Tel");
+        lblAddress.setText("Address");
     }
 
     public void btnDeleteOnAction(ActionEvent actionEvent) {

@@ -13,4 +13,5 @@ public interface MemberService extends SuperService {
     Member searchMemberById(String id);
     List<Member> getAll();
     public int getAge(LocalDate dob);
+    String generateMemberId();
 }

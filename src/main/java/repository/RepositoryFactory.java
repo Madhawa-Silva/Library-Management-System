@@ -1,5 +1,6 @@
 package repository;
 
+import repository.custom.impl.BookRepositoryImpl;
 import repository.custom.impl.MemberRepositoryImpl;
 import utill.RepositoryType;
 
@@ -18,6 +19,8 @@ public class RepositoryFactory {
         switch (repositoryType){
             case MEMBER:
                 return (T) new MemberRepositoryImpl();
+            case BOOK:
+                return (T) new BookRepositoryImpl();
             default:
                 return null;
         }

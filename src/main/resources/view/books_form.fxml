@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="753.0" prefWidth="901.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.BooksFormController">
+   <children>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#dddddd" height="215.0" stroke="#968f8f00" strokeType="INSIDE" width="901.0" />
+      <Label layoutX="24.0" layoutY="14.0" text="Add Book To System" textFill="#26262c">
+         <font>
+            <Font name="System Bold Italic" size="20.0" />
+         </font>
+      </Label>
+      <TextField fx:id="txtISBN" layoutX="24.0" layoutY="62.0" prefHeight="25.0" prefWidth="123.0" promptText="Book ISBN" />
+      <TextField fx:id="txtTitle" layoutX="175.0" layoutY="62.0" prefHeight="25.0" prefWidth="351.0" promptText="Book Title" />
+      <TextField fx:id="txtAuthor" layoutX="547.0" layoutY="62.0" prefHeight="25.0" prefWidth="324.0" promptText="Author" />
+      <TextField fx:id="txtPublisher" layoutX="176.0" layoutY="114.0" prefHeight="25.0" prefWidth="142.0" promptText="Publisher" />
+      <JFXButton fx:id="btnClearForm" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="7.0" layoutX="657.0" layoutY="165.0" onAction="#btnClearFormOnAction" prefHeight="14.0" prefWidth="112.0" style="-fx-background-color: #66668d;" text="Clear Form" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </JFXButton>
+      <JFXButton fx:id="btnAdd" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="2.0" layoutX="782.0" layoutY="166.0" onAction="#btnAddOnAction" prefHeight="25.0" prefWidth="89.0" style="-fx-background-color: #26262c;" styleClass="my-icon-addText" stylesheets="@../css/style.css" text="Add" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+         <graphic>
+            <ImageView fitHeight="17.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true" styleClass="my-icon-add">
+               <image>
+                  <Image url="@../img/icons/add.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </JFXButton>
+      <Separator layoutY="209.0" prefHeight="13.0" prefWidth="901.0" />
+      <Label layoutX="27.0" layoutY="87.0" text="ISBN" textFill="#0000009b">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <Label layoutX="176.0" layoutY="87.0" text="Book Title" textFill="#0000009b">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <Label layoutX="547.0" layoutY="87.0" text="Author" textFill="#0000009b">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <Label layoutX="27.0" layoutY="138.0" text="Category" textFill="#0000009b">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <Label layoutX="181.0" layoutY="139.0" text="Publisher" textFill="#0000009b">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <ComboBox fx:id="cmbCategory" layoutX="26.0" layoutY="113.0" prefHeight="25.0" prefWidth="123.0" promptText="Category" />
+      <Spinner fx:id="spinNoCopies" layoutX="351.0" layoutY="114.0" prefHeight="25.0" prefWidth="123.0" />
+      <Label layoutX="352.0" layoutY="139.0" text="Number of Copies" textFill="#0000009b">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <Label layoutX="510.0" layoutY="139.0" text="Boook Conditin" textFill="#0000009b">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <ComboBox fx:id="cmbCondition" layoutX="509.0" layoutY="114.0" prefHeight="25.0" prefWidth="123.0" promptText="Book condition" />
+      <TableView fx:id="tblbooks" layoutX="20.0" layoutY="280.0" prefHeight="456.0" prefWidth="858.0" stylesheets="@../css/style.css">
+        <columns>
+          <TableColumn fx:id="colTitle" prefWidth="190.0" text="Book Title" />
+            <TableColumn fx:id="colISBN" prefWidth="91.0" text="ISBN" />
+            <TableColumn fx:id="colAuthor" prefWidth="201.0" text="Author" />
+            <TableColumn fx:id="colCategory" prefWidth="103.0" text="Category" />
+            <TableColumn fx:id="colPublisher" prefWidth="179.0" text="Publisher" />
+            <TableColumn fx:id="colCopies" prefWidth="93.0" text="No. of Copies" />
+        </columns>
+      </TableView>
+      <TextField fx:id="txtSearch" layoutX="24.0" layoutY="230.0" onAction="#txtSearchOnAction" prefHeight="25.0" prefWidth="162.0" promptText="Search" />
+   </children>
+</AnchorPane>

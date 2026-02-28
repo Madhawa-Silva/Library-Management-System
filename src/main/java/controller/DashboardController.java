@@ -45,11 +45,27 @@ public class DashboardController {
     @FXML
     void btnBooksOnAction(ActionEvent event) {
 
+        URL resource = this.getClass().getResource("/view/books_form.fxml");
+
+        assert resource != null;
+
+        try {
+            Parent parent = FXMLLoader.load(resource);
+
+            rootPane.getChildren().clear();
+            rootPane.getChildren().add(parent);
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
     @FXML
     void btnRentalsOnAction(ActionEvent event) {
 
     }
+
+
 
 }

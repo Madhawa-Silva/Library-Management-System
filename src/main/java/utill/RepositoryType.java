@@ -1,5 +1,5 @@
 package utill;
 
 public enum RepositoryType {
-    MEMBER;
+    MEMBER , BOOK;
 }

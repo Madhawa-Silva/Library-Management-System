@@ -1,5 +1,6 @@
 package service;
 
+import service.custom.impl.BookServiceImpl;
 import service.custom.impl.MemberServiceImpl;
 import utill.ServiceType;
 
@@ -18,6 +19,8 @@ public class ServiceFactory {
         switch (serviceType){
             case MEMBER:
                 return (T) new MemberServiceImpl();
+            case BOOK:
+                return (T) new BookServiceImpl();
             default:
                 return null;
         }
