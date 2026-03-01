@@ -38,4 +38,8 @@
     -fx-padding: -7;
 }
 
+.my-icon-deleteText {
+    -fx-padding: 0 0 0 50;
+}
+
 

@@ -5,8 +5,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.Spinner?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
@@ -14,7 +12,7 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="753.0" prefWidth="901.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.BooksFormController">
+<AnchorPane fx:id="rootPane" prefHeight="753.0" prefWidth="901.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.BookForm.BooksFormController">
    <children>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#dddddd" height="215.0" stroke="#968f8f00" strokeType="INSIDE" width="901.0" />
       <Label layoutX="24.0" layoutY="14.0" text="Add Book To System" textFill="#26262c">
@@ -82,16 +80,6 @@
          </font>
       </Label>
       <ComboBox fx:id="cmbCondition" layoutX="509.0" layoutY="114.0" prefHeight="25.0" prefWidth="123.0" promptText="Book condition" />
-      <TableView fx:id="tblbooks" layoutX="20.0" layoutY="280.0" prefHeight="456.0" prefWidth="858.0" stylesheets="@../css/style.css">
-        <columns>
-          <TableColumn fx:id="colTitle" prefWidth="190.0" text="Book Title" />
-            <TableColumn fx:id="colISBN" prefWidth="91.0" text="ISBN" />
-            <TableColumn fx:id="colAuthor" prefWidth="201.0" text="Author" />
-            <TableColumn fx:id="colCategory" prefWidth="103.0" text="Category" />
-            <TableColumn fx:id="colPublisher" prefWidth="179.0" text="Publisher" />
-            <TableColumn fx:id="colCopies" prefWidth="93.0" text="No. of Copies" />
-        </columns>
-      </TableView>
-      <TextField fx:id="txtSearch" layoutX="24.0" layoutY="230.0" onAction="#txtSearchOnAction" prefHeight="25.0" prefWidth="162.0" promptText="Search" />
+      <AnchorPane fx:id="rootpane" layoutY="215.0" prefHeight="539.0" prefWidth="901.0" />
    </children>
 </AnchorPane>

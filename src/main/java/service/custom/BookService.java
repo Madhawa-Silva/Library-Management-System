@@ -4,6 +4,7 @@ package service.custom;
 import model.Book;
 import model.BookCopies;
 import model.TM.BookTM;
+import model.TM.BookUpdateTM;
 import service.SuperService;
 import java.util.List;
 
@@ -15,4 +16,5 @@ public interface BookService extends SuperService {
     List<BookTM> getAllTM();
     String generateBookCopyId();
 
+    List<BookUpdateTM> getAllUpdateTM();
 }

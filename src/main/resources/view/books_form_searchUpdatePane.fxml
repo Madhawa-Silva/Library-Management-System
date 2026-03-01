@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import java.lang.String?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="rootPane" prefHeight="560.0" prefWidth="901.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.BookForm.SearchUpdateBookController">
+   <children>
+      <TextField fx:id="txtSearch" alignment="TOP_LEFT" layoutX="668.0" layoutY="26.0" onAction="#txtSearchOnaction" prefHeight="26.0" prefWidth="172.0" promptText="Search" />
+      <Label layoutX="42.0" layoutY="76.0" prefHeight="26.0" prefWidth="74.0" text="Book Title">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <TextField fx:id="txtBookTitle" layoutX="146.0" layoutY="77.0" prefHeight="25.0" prefWidth="244.0" />
+      <Label layoutX="462.0" layoutY="76.0" prefHeight="26.0" prefWidth="38.0" text="ISBN">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <TextField fx:id="txtIsbn" layoutX="566.0" layoutY="77.0" prefHeight="25.0" prefWidth="244.0" />
+      <Label layoutX="42.0" layoutY="174.0" prefHeight="26.0" prefWidth="92.0" text="No of Copies">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Spinner fx:id="spinNoCopies" layoutX="146.0" layoutY="175.0" />
+      <Label layoutX="42.0" layoutY="122.0" prefHeight="26.0" prefWidth="55.0" text="Author ">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <TextField fx:id="txtAuthor" layoutX="146.0" layoutY="123.0" prefHeight="25.0" prefWidth="244.0" />
+      <ComboBox fx:id="cmbCategory" layoutX="464.0" layoutY="175.0" prefWidth="150.0" promptText="Select Category" />
+      <TableView fx:id="tblbookUpdate" layoutX="32.0" layoutY="231.0" prefHeight="267.0" prefWidth="696.0" stylesheets="@../css/style.css">
+        <columns>
+          <TableColumn fx:id="colBookTitle" prefWidth="159.0" text="Book Title" />
+          <TableColumn fx:id="colIsbn" prefWidth="159.0" text="ISBN" />
+            <TableColumn fx:id="colCopyId" prefWidth="188.0" text="Copy ID" />
+            <TableColumn fx:id="colCondition" prefWidth="188.0" text="Condition Status" />
+        </columns>
+      </TableView>
+      <Label layoutX="462.0" layoutY="122.0" prefHeight="26.0" prefWidth="74.0" text="Publisher ">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <TextField fx:id="txtPublisher" layoutX="566.0" layoutY="123.0" prefHeight="25.0" prefWidth="244.0" />
+      <JFXButton fx:id="btnUpdate" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="7.0" layoutX="754.0" layoutY="417.0" onAction="#btnDeleteOnAction" prefHeight="14.0" prefWidth="112.0" style="-fx-background-color: #66668d;" text="Update" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </JFXButton>
+      <JFXButton fx:id="btnDelete" alignment="CENTER_RIGHT" contentDisplay="CENTER" graphicTextGap="2.0" layoutX="754.0" layoutY="467.0" onAction="#btnUpdateOnaction" prefHeight="25.0" prefWidth="112.0" style="-fx-background-color: #26262c;" stylesheets="@../css/style.css" text="Delete" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+         <graphic>
+            <ImageView fitHeight="18.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../img/icons/delete.png" />
+               </image>
+               <styleClass>
+                  <String fx:value="my-icon-add" />
+                  <String fx:value="my-icon-delete" />
+               </styleClass>
+            </ImageView>
+         </graphic>
+         <styleClass>
+            <String fx:value="my-icon-addText" />
+            <String fx:value="my-icon-deleteText" />
+         </styleClass>
+      </JFXButton>
+      <JFXButton fx:id="btnBack" layoutX="32.0" layoutY="16.0" onAction="#btnbackOnaction" prefHeight="38.0" prefWidth="52.0" text=" ">
+         <graphic>
+            <ImageView fx:id="iconBack" fitHeight="38.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../img/icons/previous.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </JFXButton>
+   </children>
+</AnchorPane>

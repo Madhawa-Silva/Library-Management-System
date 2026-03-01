@@ -1,4 +1,4 @@
-package controller;
+package controller.BookForm;
 
 import com.jfoenix.controls.JFXButton;
 import javafx.collections.FXCollections;
@@ -7,26 +7,28 @@ import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import model.Book;
-import model.BookCopies;
-import model.Member;
 import model.TM.BookTM;
-import model.TM.memberTM;
 import service.ServiceFactory;
 import service.custom.BookService;
 import utill.ServiceType;
 
-import java.time.LocalDate;
-import java.time.Period;
+import java.io.IOException;
+import java.net.URL;
 import java.util.Arrays;
 import java.util.List;
 
 public class BooksFormController {
 
-    public TextField txtSearch;
+
+    public AnchorPane rootpane;
     BookService serviceType = ServiceFactory.getInstance().getServiceType(ServiceType.BOOK);
 
     @FXML
@@ -41,26 +43,6 @@ public class BooksFormController {
     @FXML
     private ComboBox cmbCondition;
 
-    @FXML
-    private TableColumn colAuthor;
-
-    @FXML
-    private TableColumn colCategory;
-
-    @FXML
-    private TableColumn colCopies;
-
-    @FXML
-    private TableColumn colISBN;
-
-    @FXML
-    private TableColumn colPublisher;
-
-    @FXML
-    private TableColumn colTitle;
-
-    @FXML
-    private TableView tblbooks;
 
     @FXML
     private TextField txtAuthor;
@@ -97,7 +79,8 @@ public class BooksFormController {
             Stage stage = (Stage) txtISBN.getScene().getWindow();
             alert.initOwner(stage);
             alert.show();
-            loadTable();
+            BookTableController.refreshTable();
+
         }else {
             new Alert(Alert.AlertType.WARNING,"Member Not Added.").show();
         }
@@ -111,74 +94,41 @@ public class BooksFormController {
 
     }
 
-    public void loadTable(){
-
-        List<BookTM> all = serviceType.getAllTM();
-
-        tblbooks.setItems(FXCollections.observableArrayList(all));
-    }
 
     public void initialize(){
+
+        rootPaneLoad();
 
         SpinnerValueFactory<Integer> valueFactory = new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 100, 0);
         spinNoCopies.setValueFactory(valueFactory);
 
-        colTitle.setCellValueFactory(new PropertyValueFactory<>("title"));
-        colISBN.setCellValueFactory(new PropertyValueFactory<>("isbn"));
-        colAuthor.setCellValueFactory(new PropertyValueFactory<>("author"));
-        colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
-        colPublisher.setCellValueFactory(new PropertyValueFactory<>("publisher"));
-        colCopies.setCellValueFactory(new PropertyValueFactory<>("bookCount"));
-
-
-        loadTable();
-
-        searchTable();
 
         cmbCategory.setItems(FXCollections.observableArrayList(Arrays.asList("Fiction " , "Literature" , "Drama" , "Poetry" , "History" , "Religious" , "Cultural" , "Short" , "Stories" , "Education " )));
         cmbCondition.setItems(FXCollections.observableArrayList(Arrays.asList("New" ,"Good" , "Damaged")));
 
-        tblbooks.getSelectionModel().selectedItemProperty().addListener((observableValue, oldValue, newValue) ->{
-            System.out.println(observableValue);
-            System.out.println(oldValue);
-            System.out.println(newValue);
 
-
-        });
 
     }
 
-    public void searchTable(){
+    public void rootPaneLoad() {
 
-        ObservableList<BookTM> bookList = FXCollections.observableArrayList(serviceType.getAllTM());
+        URL resource = this.getClass().getResource("/view/books_form_table.fxml");
 
-        FilteredList<BookTM> filteredData = new FilteredList<>(bookList, b -> true);
+        assert resource != null;
 
-        txtSearch.textProperty().addListener((observable, oldValue, newValue) -> {
-            filteredData.setPredicate(book -> {
-                if (newValue == null || newValue.isEmpty()) {
-                    return true;
-                }
+        try {
+            Parent parent = FXMLLoader.load(resource);
 
-                String lowerCaseFilter = newValue.toLowerCase();
+            rootpane.getChildren().clear();
+            rootpane.getChildren().add(parent);
 
-                if (book.getTitle().toLowerCase().contains(lowerCaseFilter)) {
-                    return true;
-                } else if (book.getIsbn().toLowerCase().contains(lowerCaseFilter)) {
-                    return true;
-                }
-                return false;
-            });
-        });
-
-        SortedList<BookTM> sortedData = new SortedList<>(filteredData);
-        sortedData.comparatorProperty().bind(tblbooks.comparatorProperty());
-
-        tblbooks.setItems(sortedData);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
-    public void txtSearchOnAction(ActionEvent actionEvent) {
-        searchTable();
-    }
+
+
+
 
 }

@@ -3,6 +3,7 @@ package service.custom.impl;
 import model.Book;
 import model.BookCopies;
 import model.TM.BookTM;
+import model.TM.BookUpdateTM;
 import repository.RepositoryFactory;
 import repository.custom.BookRepository;
 import service.custom.BookService;
@@ -67,6 +68,11 @@ public class BookServiceImpl implements BookService {
 
         String newMemberId = String.format("BK-%04d",id);
         return  newMemberId;
+    }
+
+    @Override
+    public List<BookUpdateTM> getAllUpdateTM() {
+        return bookRepository.getUpdateTableData();
     }
 
 

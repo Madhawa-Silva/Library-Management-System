@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="rootPane" prefHeight="560.0" prefWidth="901.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.BookForm.BookTableController">
+   <children>
+      <TableView fx:id="tblbooks" layoutX="21.0" layoutY="84.0" prefHeight="428.0" prefWidth="858.0" stylesheets="@../css/style.css">
+         <columns>
+            <TableColumn fx:id="colTitle" prefWidth="190.0" text="Book Title" />
+            <TableColumn fx:id="colISBN" prefWidth="91.0" text="ISBN" />
+            <TableColumn fx:id="colAuthor" prefWidth="201.0" text="Author" />
+            <TableColumn fx:id="colCategory" prefWidth="103.0" text="Category" />
+            <TableColumn fx:id="colPublisher" prefWidth="179.0" text="Publisher" />
+            <TableColumn fx:id="colCopies" prefWidth="93.0" text="No. of Copies" />
+         </columns>
+      </TableView>
+      <TextField fx:id="txtSearch" layoutX="40.0" layoutY="25.0" onAction="#txtSearchOnAction" prefHeight="25.0" prefWidth="162.0" promptText="Search" />
+      <Label layoutX="40.0" layoutY="50.0" text="Search By Id or Name" textFill="#0000009b">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <JFXButton fx:id="btnUpdate" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="7.0" layoutX="730.0" layoutY="26.0" onAction="#btnUpdateOnAction" prefHeight="14.0" prefWidth="112.0" style="-fx-background-color: #66668d;" text="Update" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </JFXButton>
+   </children>
+</AnchorPane>

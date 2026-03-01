@@ -5,6 +5,7 @@ import model.Book;
 import model.BookCopies;
 import model.Member;
 import model.TM.BookTM;
+import model.TM.BookUpdateTM;
 import repository.custom.BookRepository;
 import utill.CrudUtil;
 
@@ -117,6 +118,37 @@ public class BookRepositoryImpl implements BookRepository {
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
+        }
+    }
+
+    @Override
+    public List<BookUpdateTM> getUpdateTableData() {
+        try {
+
+            ResultSet resultSet = CrudUtil.execute("SELECT b.title , b.isbn , b.author , b.category , b.publisher , bc.copy_id , bc.condition_status , COUNT(bc.copy_id) OVER(PARTITION BY b.isbn) AS no_of_copies FROM book b LEFT JOIN book_copy bc ON b.isbn = bc.isbn");
+
+            ArrayList<BookUpdateTM> updateBookTMArrayList = new ArrayList<>();
+
+            while(resultSet.next()){
+
+                BookUpdateTM book = new BookUpdateTM(
+                        resultSet.getString(1),
+                        resultSet.getString(2),
+                        resultSet.getString(3),
+                        resultSet.getString(4),
+                        resultSet.getString(5),
+                        resultSet.getString(6),
+                        resultSet.getString(7),
+                        resultSet.getInt(8)
+                );
+
+                updateBookTMArrayList.add(book);
+            }
+
+            return updateBookTMArrayList;
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
     }
 
