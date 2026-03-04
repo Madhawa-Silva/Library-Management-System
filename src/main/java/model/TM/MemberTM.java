@@ -11,7 +11,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @ToString
 @AllArgsConstructor
-public class memberTM {
+public class MemberTM {
     String memberId;
     String name;
     LocalDate regDate;

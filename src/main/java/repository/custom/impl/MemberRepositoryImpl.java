@@ -11,8 +11,7 @@ import java.util.List;
 
 public class MemberRepositoryImpl implements MemberRepository {
     @Override
-    public boolean create(Member member) {
-        try {
+    public boolean create(Member member) throws SQLException {
             return CrudUtil.execute("INSERT INTO member VALUES(?,?,?,?,?,?,?,?,?)" ,
                     member.getMemberId(),
                     member.getName(),
@@ -26,29 +25,66 @@ public class MemberRepositoryImpl implements MemberRepository {
 
             );
 
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     @Override
-    public boolean deleteById(String memberId) {
-        try {
-            return CrudUtil.execute("DELETE FROM member WHERE MemberId = ?",memberId);
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+    public boolean update(Member member) throws SQLException {
+
+        return CrudUtil.execute("UPDATE member SET  FullName = ? , DOB = ? , Address = ? , Phone = ? , MembershipType = ? , RegistrationDate = ? , ExpiryDate = ? , MemberStatus = ? WHERE MemberId = ?",
+                member.getName(),
+                member.getDob(),
+                member.getAddress(),
+                member.getTelephone(),
+                member.getMemType(),
+                member.getRegDate(),
+                member.getExpDate(),
+                member.getMemStatus(),
+                member.getMemberId()
+        );
+
     }
 
     @Override
-    public Member getById(String memId) {
-        try {
+    public boolean deleteById(String memberId) throws SQLException {
 
-            ResultSet resultSet = CrudUtil.execute("SELECT * FROM member WHERE MemberId = ? ", memId);
+        return CrudUtil.execute("DELETE FROM member WHERE MemberId = ?",memberId);
 
-            resultSet.next();
+    }
 
-            Member member = new Member(
+    @Override
+    public Member getById(String memId) throws SQLException {
+
+        ResultSet resultSet = CrudUtil.execute("SELECT * FROM member WHERE MemberId = ? ", memId);
+
+        resultSet.next();
+
+        Member member = new Member(
+                resultSet.getString(1),
+                resultSet.getString(2),
+                resultSet.getDate(3).toLocalDate(),
+                resultSet.getString(4),
+                resultSet.getInt(5),
+                resultSet.getString(6),
+                resultSet.getDate(7).toLocalDate(),
+                resultSet.getDate(8).toLocalDate(),
+                resultSet.getString(9)
+        );
+
+
+        return member ;
+
+    }
+
+    @Override
+    public List<Member> getAll() throws SQLException {
+
+        ResultSet resultSet = CrudUtil.execute("SELECT * FROM member");
+
+        ArrayList<Member> memberArrayList = new ArrayList<>();
+
+        while(resultSet.next()){
+
+            Member customer = new Member(
                     resultSet.getString(1),
                     resultSet.getString(2),
                     resultSet.getDate(3).toLocalDate(),
@@ -60,59 +96,23 @@ public class MemberRepositoryImpl implements MemberRepository {
                     resultSet.getString(9)
             );
 
-
-            return member ;
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+            memberArrayList.add(customer);
         }
+
+        return memberArrayList;
+
     }
 
     @Override
-    public List<Member> getAll() {
-        try {
+    public String getLastMemberId() throws SQLException {
 
-            ResultSet resultSet = CrudUtil.execute("SELECT * FROM member");
-
-            ArrayList<Member> memberArrayList = new ArrayList<>();
-
-            while(resultSet.next()){
-
-                Member customer = new Member(
-                        resultSet.getString(1),
-                        resultSet.getString(2),
-                        resultSet.getDate(3).toLocalDate(),
-                        resultSet.getString(4),
-                        resultSet.getInt(5),
-                        resultSet.getString(6),
-                        resultSet.getDate(7).toLocalDate(),
-                        resultSet.getDate(8).toLocalDate(),
-                        resultSet.getString(9)
-                );
-
-                memberArrayList.add(customer);
-            }
-
-            return memberArrayList;
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+        ResultSet resultSet = CrudUtil.execute("SELECT MemberId FROM member ORDER BY MemberId DESC LIMIT 1;");
+        if(resultSet.next()){
+            String lastId = resultSet.getString(1);
+            return lastId;
         }
-    }
 
-    @Override
-    public String getLastMemberId() {
-        try {
-            ResultSet resultSet = CrudUtil.execute("SELECT MemberId FROM member ORDER BY MemberId DESC LIMIT 1;");
-            if(resultSet.next()){
-                String lastId = resultSet.getString(1);
-                return lastId;
-            }
+        return null;
 
-            return null;
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
     }
 }

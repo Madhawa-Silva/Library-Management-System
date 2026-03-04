@@ -1,4 +1,4 @@
-package model.TM;
+package model.TM.Book;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -19,6 +19,7 @@ public class BookUpdateTM {
     String copyId;
     String condition;
     int noOfCopies;
+    String available;
 
 
 }

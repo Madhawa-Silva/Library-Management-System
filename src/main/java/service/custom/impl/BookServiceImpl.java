@@ -1,14 +1,19 @@
 package service.custom.impl;
 
-import model.Book;
-import model.BookCopies;
-import model.TM.BookTM;
-import model.TM.BookUpdateTM;
+import DB.DBConnection;
+import model.Books.BookDetail;
+import model.Books.Book;
+import model.Books.BookCopies;
+import model.Member;
+import model.TM.Book.BookTM;
+import model.TM.Book.BookUpdateTM;
 import repository.RepositoryFactory;
 import repository.custom.BookRepository;
 import service.custom.BookService;
 import utill.RepositoryType;
 
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,20 +23,67 @@ public class BookServiceImpl implements BookService {
 
 
     @Override
-    public boolean addBook(Book book , int qty , String condition) {
-        List<BookCopies> copiesList = new ArrayList<>();
+    public boolean addBookAndCopies(Book book , int qty , String condition) throws SQLException {
 
-        String currentId = generateBookCopyId();
-
-        for (int i = 0; i < qty; i++) {
-
-            copiesList.add(new BookCopies(currentId, book.getIsbn(), condition, "Available"));
-
-            int id = Integer.parseInt(currentId.substring(3));
-            currentId = String.format("BK-%04d", ++id);
+        if (bookRepository.getById(book.getIsbn()) != null) {
+            return false;
         }
 
-        return bookRepository.saveBookWithCopies(book, copiesList);
+        Connection connection = null;
+
+        try {
+            connection = DBConnection.getInstance().getConnection();
+
+            connection.setAutoCommit(false);
+
+            boolean isBookCreated = bookRepository.create(book,connection);
+            if(!isBookCreated){
+                connection.rollback();
+                return false;
+            }
+
+            List<BookCopies> copiesList = new ArrayList<>();
+            String currentId = generateBookCopyId();
+
+            for (int i = 0; i < qty; i++) {
+
+                copiesList.add(new BookCopies(currentId, book.getIsbn(), condition, "Available"));
+                int id = Integer.parseInt(currentId.substring(3));
+                currentId = String.format("BK-%04d", ++id);
+            }
+
+            boolean isCopiesCreated = bookRepository.createCopies(copiesList,connection);
+            if(!isCopiesCreated){
+                connection.rollback();
+                return false;
+            }
+
+            connection.commit();
+            return true;
+
+        } catch (SQLException e) {
+            try {
+                if(connection != null)
+                    connection.rollback();
+            }
+            catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+
+            e.printStackTrace();
+            return false;
+
+        } finally {
+            try {
+                if (connection != null){
+                    connection.setAutoCommit(true);
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+    }
+
+
     }
 
 
@@ -51,7 +103,7 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public List<BookTM> getAllTM() {
+    public List<BookTM> getAllTM() throws SQLException {
         return bookRepository.getTableData();
     }
 
@@ -71,8 +123,90 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public List<BookUpdateTM> getAllUpdateTM() {
-        return bookRepository.getUpdateTableData();
+    public List<BookUpdateTM> getAllBookDetailsTM() {
+        return bookRepository.getAllBookDetails();
+    }
+
+    @Override
+    public boolean updateBookAndCopies(Book book, List<BookUpdateTM> bookDetailList)  {
+        Connection connection = null;
+        try {
+            connection = DBConnection.getInstance().getConnection();
+
+            connection.setAutoCommit(false);
+
+            boolean isBookUpdated = bookRepository.update(book,connection);
+            if(!isBookUpdated){
+                connection.rollback();
+                return false;
+            }
+
+            boolean isCopiesUpdate = bookRepository.updateCopies(bookDetailList,connection);
+            if(!isCopiesUpdate){
+                connection.rollback();
+                return false;
+            }
+
+            connection.commit();
+            return true;
+
+        } catch (SQLException e) {
+            try {
+                if(connection != null)
+                    connection.rollback();
+            }
+            catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+
+            e.printStackTrace();
+            return false;
+
+        }finally {
+            try {
+                if (connection != null) {
+                    connection.setAutoCommit(true);
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+         }
+    }
+
+    @Override
+    public BookDetail getBookDetailsForIssue(String copyid) throws SQLException {
+        return bookRepository.issueBookDetails(copyid);
+    }
+
+    @Override
+    public List<String> getAllBookId() {
+        List<BookUpdateTM> all = getAllBookDetailsTM();
+
+        ArrayList<String> idList = new ArrayList<>();
+
+        for(BookUpdateTM book: all){
+            idList.add(book.getCopyId());
+
+        }
+
+        return idList;
+    }
+
+
+    public BookUpdateTM bookDetailsForIssue(String copyId){
+
+        BookUpdateTM bookDetailsIssue = null;
+
+        List<BookUpdateTM> allBookDetailsList = bookRepository.getAllBookDetails();
+
+        for (BookUpdateTM book : allBookDetailsList){
+            if(book.getCopyId().equals(copyId)){
+                bookDetailsIssue = book;
+                return bookDetailsIssue;
+            }
+        }
+        return null;
+
     }
 
 

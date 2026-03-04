@@ -9,20 +9,19 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
-import model.TM.BookTM;
+import model.TM.Book.BookTM;
 import service.ServiceFactory;
 import service.custom.BookService;
 import utill.ServiceType;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.Arrays;
+import java.sql.SQLException;
 import java.util.List;
 
 public class BookTableController {
@@ -77,7 +76,7 @@ public class BookTableController {
         }
     }
 
-    public void searchTable(){
+    public void searchTable() throws SQLException {
 
         ObservableList<BookTM> bookList = FXCollections.observableArrayList(serviceType.getAllTM());
 
@@ -107,12 +106,21 @@ public class BookTableController {
     }
 
     public void txtSearchOnAction(ActionEvent actionEvent) {
-        searchTable();
+        try {
+            searchTable();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void loadTable(){
 
-        List<BookTM> all = serviceType.getAllTM();
+        List<BookTM> all = null;
+        try {
+            all = serviceType.getAllTM();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
 
         tblbooks.setItems(FXCollections.observableArrayList(all));
     }
@@ -131,7 +139,11 @@ public class BookTableController {
 
         loadTable();
 
-        searchTable();
+        try {
+            searchTable();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
 
         tblbooks.getSelectionModel().selectedItemProperty().addListener((observableValue, oldValue, newValue) ->{
             System.out.println(observableValue);

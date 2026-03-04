@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="rootPane" prefHeight="753.0" prefWidth="873.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Rental.BookIssueFormController">
+   <children>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#dddddd" height="341.0" stroke="#968f8f00" strokeType="INSIDE" width="902.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2f4051" height="74.0" layoutY="-2.0" stroke="TRANSPARENT" strokeType="INSIDE" width="903.0" />
+      <Label layoutX="24.0" layoutY="12.0" text="Book Issue" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="27.0" />
+         </font>
+      </Label>
+      <Label layoutX="27.0" layoutY="250.0" text="Book Id" textFill="#0000009b">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <Label layoutX="25.0" layoutY="110.0" text="Member Id" textFill="#0000009b">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <JFXButton fx:id="btnAdd" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="2.0" layoutX="784.0" layoutY="352.0" onAction="#btnAddOnAction" prefHeight="25.0" prefWidth="89.0" style="-fx-background-color: #26262c;" styleClass="my-icon-addText" stylesheets="@../css/style.css" text="Add" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+         <graphic>
+            <ImageView fitHeight="17.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true" styleClass="my-icon-add">
+               <image>
+                  <Image url="@../img/icons/add.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </JFXButton>
+      <ImageView fitHeight="20.0" fitWidth="18.0" layoutX="186.0" layoutY="91.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../img/icons/person.png" />
+         </image>
+      </ImageView>
+      <Label layoutX="215.0" layoutY="82.0" text=":">
+         <font>
+            <Font name="System Bold" size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="25.0" layoutY="152.0" text="Membership Type  :">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="337.0" layoutY="152.0" text="Expiry Date  :">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="615.0" layoutY="152.0" text="Member Status :">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Separator layoutX="1.0" layoutY="203.0" prefHeight="3.0" prefWidth="901.0" />
+      <ImageView fitHeight="20.0" fitWidth="18.0" layoutX="178.0" layoutY="231.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../img/icons/book%20(2).png" />
+         </image>
+      </ImageView>
+      <Label layoutX="207.0" layoutY="222.0" text=":">
+         <font>
+            <Font name="System Bold" size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="25.0" layoutY="286.0" text="ISBN  : ">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="297.0" layoutY="286.0" text="Condition Status  :">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="615.0" layoutY="286.0" text="Availability  :">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <TableView fx:id="tbleBookCart" layoutX="27.0" layoutY="403.0" prefHeight="278.0" prefWidth="846.0" stylesheets="@../css/style.css">
+         <columns>
+            <TableColumn fx:id="colBookId" prefWidth="83.0" text="Book Id" />
+            <TableColumn fx:id="colBookTitle" prefWidth="199.0" text="Book Title" />
+            <TableColumn fx:id="colBookCategory" prefWidth="124.0" text="Category" />
+            <TableColumn fx:id="colBookAuthor" prefWidth="195.0" text="Author" />
+            <TableColumn fx:id="colBookIsbn" prefWidth="89.0" text="ISBN" />
+            <TableColumn fx:id="colDueDate" prefWidth="155.0" text="Due Date" />
+         </columns>
+      </TableView>
+      <Line endX="148.0" layoutX="330.0" layoutY="110.0" opacity="0.72" startX="-100.0" strokeWidth="0.3" />
+      <Label fx:id="lblMemName" layoutX="230.0" layoutY="92.0" prefHeight="17.0" prefWidth="135.0">
+         <font>
+            <Font size="13.0" />
+         </font></Label>
+      <Line endX="32.0" layoutX="263.0" layoutY="170.0" opacity="0.72" startX="-100.0" strokeWidth="0.3" />
+      <Label fx:id="lblMemType" layoutX="163.0" layoutY="152.0" prefHeight="17.0" prefWidth="99.0">
+         <font>
+            <Font size="13.0" />
+         </font></Label>
+      <Line endX="32.0" layoutX="532.0" layoutY="170.0" opacity="0.72" startX="-100.0" strokeWidth="0.3" />
+      <Label fx:id="lblMemExpDate" layoutX="432.0" layoutY="152.0" prefHeight="17.0" prefWidth="99.0">
+         <font>
+            <Font size="13.0" />
+         </font></Label>
+      <Line endX="32.0" layoutX="831.0" layoutY="170.0" opacity="0.72" startX="-100.0" strokeWidth="0.3" />
+      <Label fx:id="lblMemStatus" layoutX="731.0" layoutY="152.0" prefHeight="17.0" prefWidth="99.0">
+         <font>
+            <Font size="13.0" />
+         </font></Label>
+      <Line endX="144.0" layoutX="329.0" layoutY="246.0" opacity="0.72" startX="-100.0" strokeWidth="0.3" />
+      <Label fx:id="lblBookTitle" layoutX="229.0" layoutY="228.0" prefHeight="17.0" prefWidth="99.0">
+         <font>
+            <Font size="13.0" />
+         </font></Label>
+      <Line endX="32.0" layoutX="181.0" layoutY="304.0" opacity="0.72" startX="-100.0" strokeWidth="0.3" />
+      <Label fx:id="lblBookIsbn" layoutX="81.0" layoutY="286.0" prefHeight="17.0" prefWidth="99.0">
+         <font>
+            <Font size="13.0" />
+         </font></Label>
+      <Line endX="32.0" layoutX="532.0" layoutY="303.0" opacity="0.72" startX="-100.0" strokeWidth="0.3" />
+      <Label fx:id="lblBookCondition" layoutX="432.0" layoutY="285.0" prefHeight="17.0" prefWidth="99.0">
+         <font>
+            <Font size="13.0" />
+         </font></Label>
+      <Line endX="32.0" layoutX="814.0" layoutY="304.0" opacity="0.72" startX="-100.0" strokeWidth="0.3" />
+      <Label fx:id="lblBookAvailable" layoutX="714.0" layoutY="286.0" prefHeight="17.0" prefWidth="99.0">
+         <font>
+            <Font size="13.0" />
+         </font></Label>
+      <JFXButton fx:id="btnIssue" layoutX="774.0" layoutY="696.0" onAction="#btnIssueOnAction" prefHeight="30.0" prefWidth="99.0" style="-fx-background-color: #2980b9;" text="Issue" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="16.0" />
+         </font>
+      </JFXButton>
+      <Label layoutX="615.0" layoutY="14.0" text="Date  :" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="15.0" />
+         </font>
+      </Label>
+      <Label layoutX="614.0" layoutY="41.0" text="Time  :" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="15.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblDate" layoutX="670.0" layoutY="14.0" text="yyyy - mm -  dd" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="15.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblTime" layoutX="669.0" layoutY="41.0" text="hh : mm : ss" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="15.0" />
+         </font>
+      </Label>
+      <ComboBox fx:id="cmbMemberId" layoutX="24.0" layoutY="86.0" prefHeight="25.0" prefWidth="111.0" />
+      <ComboBox fx:id="cmbBookId" layoutX="24.0" layoutY="225.0" prefHeight="25.0" prefWidth="111.0" />
+   </children>
+</AnchorPane>

@@ -13,6 +13,7 @@ import java.net.URL;
 public class DashboardController {
 
     public AnchorPane rootPane;
+    public JFXButton btnBookIssue;
     @FXML
     private JFXButton btnBooks;
 
@@ -61,11 +62,20 @@ public class DashboardController {
 
     }
 
-    @FXML
-    void btnRentalsOnAction(ActionEvent event) {
 
+    public void btnBookIssueOnAction(ActionEvent actionEvent) {
+        URL resource = this.getClass().getResource("/view/book_issue_form.fxml");
+
+        assert resource != null;
+
+        try {
+            Parent parent = FXMLLoader.load(resource);
+
+            rootPane.getChildren().clear();
+            rootPane.getChildren().add(parent);
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
-
-
-
 }

@@ -1,4 +1,4 @@
-package model.TM;
+package model.Books;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -10,11 +10,15 @@ import lombok.ToString;
 @Data
 @ToString
 
-public class BookTM {
+public class BookDetail {
     String title;
     String isbn;
     String author;
     String category;
     String publisher;
-    int bookCount;
+    String copyId;
+    String condition;
+    String available;
+
+
 }

@@ -9,11 +9,10 @@ import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
-import javafx.stage.Stage;
-import model.TM.BookTM;
-import model.TM.BookUpdateTM;
+import model.Books.Book;
+import model.TM.Book.BookTM;
+import model.TM.Book.BookUpdateTM;
 import org.controlsfx.control.textfield.TextFields;
 import service.ServiceFactory;
 import service.custom.BookService;
@@ -21,6 +20,7 @@ import utill.ServiceType;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -31,6 +31,7 @@ public class SearchUpdateBookController {
     public ImageView iconBack;
     public AnchorPane rootPane;
     public JFXButton btnBack;
+    public TableColumn colAvailability;
     @FXML
     private TableColumn colCondition;
 
@@ -102,6 +103,7 @@ public class SearchUpdateBookController {
         colIsbn.setCellValueFactory(new PropertyValueFactory<>("isbn"));
         colCopyId.setCellValueFactory(new PropertyValueFactory<>("copyId"));
         colCondition.setCellValueFactory(new PropertyValueFactory<>("condition"));
+        colAvailability.setCellValueFactory(new PropertyValueFactory<>("available"));
 
 
         loadTable();
@@ -139,10 +141,9 @@ public class SearchUpdateBookController {
                 if (empty) {
                     setGraphic(null);
                 } else {
-                    // දැනට පවතින අගය ComboBox එකේ පෙන්වන්න
+
                     comboBox.setValue(item);
 
-                    // ComboBox එකේ අගය වෙනස් කළොත් TM එකේ අගයත් වෙනස් කරන්න
                     comboBox.setOnAction(event -> {
                         BookUpdateTM currentBook = getTableView().getItems().get(getIndex());
                         currentBook.setCondition(comboBox.getValue());
@@ -157,8 +158,13 @@ public class SearchUpdateBookController {
 
     public void setupAutoCompletion() {
 
-        List<BookTM> allBooksTitle = serviceType.getAllTM();
-        List<BookUpdateTM> allBooks = serviceType.getAllUpdateTM();
+        List<BookTM> allBooksTitle = null;
+        try {
+            allBooksTitle = serviceType.getAllTM();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        List<BookUpdateTM> allBooks = serviceType.getAllBookDetailsTM();
         List<String> bookTitles = new ArrayList<>();
 
         for (BookTM book : allBooksTitle) {
@@ -192,7 +198,7 @@ public class SearchUpdateBookController {
     }
 
     private void loadCopiesToTable(String isbn) {
-        List<BookUpdateTM> all = serviceType.getAllUpdateTM();
+        List<BookUpdateTM> all = serviceType.getAllBookDetailsTM();
         List<BookUpdateTM> filteredList = new ArrayList<>();
 
         for (BookUpdateTM books : all) {
@@ -204,7 +210,7 @@ public class SearchUpdateBookController {
     }
 
     public void loadTable() {
-        List<BookUpdateTM> all = serviceType.getAllUpdateTM();
+        List<BookUpdateTM> all = serviceType.getAllBookDetailsTM();
 
         tblbookUpdate.setItems(FXCollections.observableArrayList(all));
 
@@ -218,7 +224,7 @@ public class SearchUpdateBookController {
         spinNoCopies.getValueFactory().setValue(0);
         cmbCategory.getSelectionModel().clearSelection();
         cmbCategory.setValue(null);
-        cmbCategory.setPromptText("Select Category");
+
     }
 
 
@@ -236,5 +242,38 @@ public class SearchUpdateBookController {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public void btnDeleteOnaction(ActionEvent actionEvent) {
+    }
+
+    public void btnUpdateOnAction(ActionEvent actionEvent) {
+        String title= txtBookTitle.getText();
+        String isbn= txtIsbn.getText();
+        String author= txtAuthor.getText();
+        String publisher= txtPublisher.getText();
+        int noCopies= (int) spinNoCopies.getValue();
+        String category = cmbCategory.getValue().toString();
+
+
+        List<BookUpdateTM> bookList = tblbookUpdate.getItems();
+        System.out.println(bookList);
+
+        Book bookUpdate = new Book(isbn ,title ,author , category, publisher);
+
+        if(bookList.isEmpty()){
+            new Alert(Alert.AlertType.WARNING,"Please Select Book").show();
+            return;
+        }
+
+        if(serviceType.updateBookAndCopies(bookUpdate,bookList)){
+            new Alert(Alert.AlertType.INFORMATION,"Update Sucsessfull").show();
+            loadCopiesToTable(isbn);
+        }else {
+            new Alert(Alert.AlertType.ERROR,"Update Failed").show();
+        }
+
+
+
     }
 }

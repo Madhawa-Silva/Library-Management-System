@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXTextField?>
 <?import java.lang.String?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
@@ -15,7 +16,7 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="753.0" prefWidth="901.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MembersFormController">
+<AnchorPane fx:id="rootPane" prefHeight="753.0" prefWidth="901.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MembersFormController">
    <children>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#dddddd" height="268.0" stroke="#968f8f00" strokeType="INSIDE" width="901.0" />
       <Label layoutX="24.0" layoutY="14.0" text="Member Registration" textFill="#26262c">
@@ -56,14 +57,14 @@
             <Image url="@../img/icons/person.png" />
          </image>
       </ImageView>
-      <TableView fx:id="tableMemDetails" layoutX="22.0" layoutY="438.0" prefHeight="294.0" prefWidth="857.0" stylesheets="@../css/style.css">
+      <TableView fx:id="tableMemDetails" layoutX="22.0" layoutY="450.0" prefHeight="282.0" prefWidth="857.0" stylesheets="@../css/style.css">
         <columns>
           <TableColumn fx:id="colMemId" prefWidth="79.0" text="ID" />
-          <TableColumn fx:id="colMemName" prefWidth="243.0" text="Name" />
-            <TableColumn fx:id="collRegDate" prefWidth="145.0" text="Registration Date" />
-            <TableColumn fx:id="colExpDate" prefWidth="141.0" text="Expiry Date" />
-            <TableColumn fx:id="colMemType" prefWidth="136.0" text="Membership Type" />
-            <TableColumn fx:id="colMemStatus" prefWidth="112.0" text="Member Status" />
+          <TableColumn fx:id="colMemName" prefWidth="165.0" text="Name" />
+            <TableColumn fx:id="collRegDate" prefWidth="156.0" text="Registration Date" />
+            <TableColumn fx:id="colExpDate" prefWidth="182.0" text="Expiry Date" />
+            <TableColumn fx:id="colMemType" prefWidth="132.0" text="Membership Type" />
+            <TableColumn fx:id="colMemStatus" prefWidth="142.0" text="Member Status" />
         </columns>
       </TableView>
       <ImageView fitHeight="20.0" fitWidth="18.0" layoutX="28.0" layoutY="391.0" pickOnBounds="true" preserveRatio="true">
@@ -71,7 +72,7 @@
             <Image url="@../img/icons/address.png" />
          </image>
       </ImageView>
-      <ImageView fitHeight="25.0" fitWidth="18.0" layoutX="394.0" layoutY="342.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="25.0" fitWidth="18.0" layoutX="394.0" layoutY="348.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../img/icons/age.png" />
          </image>
@@ -86,40 +87,20 @@
             <Font name="System Bold" size="22.0" />
          </font>
       </Label>
-      <Label layoutX="421.0" layoutY="333.0" text=":">
+      <Label layoutX="419.0" layoutY="339.0" text=":">
          <font>
             <Font name="System Bold" size="22.0" />
          </font>
       </Label>
-      <Label fx:id="lblName" layoutX="72.0" layoutY="342.0" text="Name">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <Label fx:id="lblAddress" layoutX="72.0" layoutY="390.0" text="Address">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <Label fx:id="lblAge" layoutX="436.0" layoutY="341.0" text="Age">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
       <Separator layoutY="262.0" prefHeight="13.0" prefWidth="901.0" />
-      <ImageView fitHeight="20.0" fitWidth="25.0" layoutX="598.0" layoutY="345.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="20.0" fitWidth="25.0" layoutX="629.0" layoutY="345.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../img/icons/telephone.png" />
          </image>
       </ImageView>
-      <Label layoutX="626.0" layoutY="336.0" text=":">
+      <Label layoutX="657.0" layoutY="336.0" text=":">
          <font>
             <Font name="System Bold" size="22.0" />
-         </font>
-      </Label>
-      <Label fx:id="lblTelephone" layoutX="641.0" layoutY="344.0" text="Telephone">
-         <font>
-            <Font size="14.0" />
          </font>
       </Label>
       <Label layoutX="27.0" layoutY="87.0" text="Member ID" textFill="#0000009b">
@@ -183,5 +164,14 @@
             <Font size="10.0" />
          </font>
       </Label>
+      <JFXTextField fx:id="txtSearchName" layoutX="68.0" layoutY="340.0" prefHeight="25.0" prefWidth="276.0" />
+      <DatePicker fx:id="dateSearchDob" layoutX="438.0" layoutY="343.0" prefHeight="25.0" prefWidth="142.0" promptText="DOB" />
+      <JFXTextField fx:id="txtSearchtel" layoutX="674.0" layoutY="338.0" prefHeight="25.0" prefWidth="173.0" />
+      <JFXTextField fx:id="txtSearchAddress" layoutX="68.0" layoutY="388.0" prefHeight="25.0" prefWidth="276.0" />
+      <JFXButton fx:id="btnUpdate" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="7.0" layoutX="642.0" layoutY="397.0" onAction="#btnUpdateOnAction" prefHeight="14.0" prefWidth="112.0" style="-fx-background-color: #66668d;" text="Update" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="13.0" />
+         </font>
+      </JFXButton>
    </children>
 </AnchorPane>

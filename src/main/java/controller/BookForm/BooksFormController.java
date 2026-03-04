@@ -2,28 +2,23 @@ package controller.BookForm;
 
 import com.jfoenix.controls.JFXButton;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.collections.transformation.FilteredList;
-import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
-import model.Book;
-import model.TM.BookTM;
+import model.Books.Book;
 import service.ServiceFactory;
 import service.custom.BookService;
 import utill.ServiceType;
+import utill.ValidationUtil;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.SQLException;
 import java.util.Arrays;
-import java.util.List;
 
 public class BooksFormController {
 
@@ -61,30 +56,52 @@ public class BooksFormController {
 
     @FXML
     void btnAddOnAction(ActionEvent event) {
-        String isbn = txtISBN.getText();
-        String title = txtTitle.getText();
-        String author = txtAuthor.getText();
-        String category = cmbCategory.getValue().toString();
-        String publisher = txtPublisher.getText();
 
-        int copies = (Integer) spinNoCopies.getValue();;
-        String condition = cmbCondition.getValue().toString();
-
-        Book book = new Book(isbn, title, author, category, publisher);
-
-        boolean isSaved = serviceType.addBook(book,copies,condition);
-
-        if (isSaved){
-            Alert alert = new Alert(Alert.AlertType.INFORMATION,"Book Added");
-            Stage stage = (Stage) txtISBN.getScene().getWindow();
-            alert.initOwner(stage);
-            alert.show();
-            BookTableController.refreshTable();
-
-        }else {
-            new Alert(Alert.AlertType.WARNING,"Member Not Added.").show();
+        if (txtISBN.getText().isEmpty() || txtTitle.getText().isEmpty() || txtAuthor.getText().isEmpty()) {
+            new Alert(Alert.AlertType.WARNING, "Please enter all required information!").show();
+            return;
         }
 
+        if (ValidationUtil.isEmpty(txtISBN, "ISBN")) return;
+        if (ValidationUtil.isEmpty(txtTitle, "Book Title")) return;
+        if (ValidationUtil.isEmpty(txtAuthor, "Author")) return;
+        if (ValidationUtil.isEmpty(txtPublisher, "Publisher")) return;
+        if (ValidationUtil.isNotSelected(cmbCategory, "Category")) return;
+        if (ValidationUtil.isNotSelected(cmbCondition, "Condition")) return;
+        if (ValidationUtil.isEmpty(spinNoCopies, "No of Copies")) return;
+
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION, "Are you sure you want to add this book?", ButtonType.YES, ButtonType.NO);
+        confirm.showAndWait();
+
+        if (confirm.getResult() != ButtonType.YES) return;
+
+        try {
+            String isbn = txtISBN.getText();
+            String title = txtTitle.getText();
+            String author = txtAuthor.getText();
+            String category = cmbCategory.getValue().toString();
+            String publisher = txtPublisher.getText();
+            int copies = (Integer) spinNoCopies.getValue();
+            String condition = cmbCondition.getValue().toString();
+
+            Book book = new Book(isbn, title, author, category, publisher);
+
+            boolean isSaved = serviceType.addBookAndCopies(book, copies, condition);
+
+            if (isSaved) {
+                Alert alert = new Alert(Alert.AlertType.INFORMATION, "Book Added");
+                Stage stage = (Stage) txtISBN.getScene().getWindow();
+                alert.initOwner(stage);
+                alert.show();
+                BookTableController.refreshTable();
+                clearFiels();
+            }else {
+            new Alert(Alert.AlertType.WARNING, "Book Not Added!").show();
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
 
 
     }
@@ -92,6 +109,7 @@ public class BooksFormController {
     @FXML
     void btnClearFormOnAction(ActionEvent event) {
 
+        clearFiels();
     }
 
 
@@ -128,6 +146,16 @@ public class BooksFormController {
     }
 
 
+    public void clearFiels(){
+        txtISBN.setText("");
+        txtTitle.setText("");
+        txtAuthor.setText("");
+        txtPublisher.setText("");
+        spinNoCopies.getValueFactory().setValue(0);
+        cmbCategory.getSelectionModel().clearSelection();
+        cmbCondition.getSelectionModel().clearSelection();
+
+    }
 
 
 

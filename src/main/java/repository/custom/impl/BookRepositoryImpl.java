@@ -1,11 +1,10 @@
 package repository.custom.impl;
 
-import DB.DBConnection;
-import model.Book;
-import model.BookCopies;
-import model.Member;
-import model.TM.BookTM;
-import model.TM.BookUpdateTM;
+import model.Books.BookDetail;
+import model.Books.Book;
+import model.Books.BookCopies;
+import model.TM.Book.BookTM;
+import model.TM.Book.BookUpdateTM;
 import repository.custom.BookRepository;
 import utill.CrudUtil;
 
@@ -21,6 +20,39 @@ public class BookRepositoryImpl implements BookRepository {
         return false;
     }
 
+    @Override
+    public boolean create(Book book , Connection connection) throws SQLException {
+
+        return CrudUtil.execute(connection,
+                "INSERT INTO book VALUES(?,?,?,?,?)",
+                book.getIsbn(),
+                book.getTitle(),
+                book.getAuthor(),
+                book.getCategory(),
+                book.getPublisher()
+        );
+
+    }
+
+    @Override
+    public boolean update(Book book) {
+        return false;
+    }
+
+    @Override
+    public boolean update(Book book ,Connection connection) throws SQLException {
+
+        return CrudUtil.execute(connection,
+                "UPDATE book SET  title = ? , author = ? , category = ? , publisher = ?   WHERE isbn = ?",
+                book.getTitle(),
+                book.getAuthor(),
+                book.getCategory(),
+                book.getPublisher(),
+                book.getIsbn()
+        );
+
+    }
+
     public boolean create(BookCopies bookCopies) {
         return false;
     }
@@ -31,8 +63,21 @@ public class BookRepositoryImpl implements BookRepository {
     }
 
     @Override
-    public Book getById(String s) {
-        return null;
+    public Book getById(String isbn) throws SQLException {
+
+        ResultSet resultSet = CrudUtil.execute("SELECT * FROM book WHERE isbn = ? ", isbn);
+
+        if (!resultSet.next()) return null;
+
+        Book book = new Book(
+                resultSet.getString(1),
+                resultSet.getString(2),
+                resultSet.getString(3),
+                resultSet.getString(4),
+                resultSet.getString(5)
+        );
+
+        return book ;
     }
 
     @Override
@@ -41,32 +86,28 @@ public class BookRepositoryImpl implements BookRepository {
     }
 
     @Override
-    public List<BookTM> getTableData() {
-        try {
+    public List<BookTM> getTableData() throws SQLException {
 
-            ResultSet resultSet = CrudUtil.execute("SELECT b.title , b.isbn , b.author , b.category , b.publisher , COUNT(bc.copy_id) AS no_of_copies FROM book b LEFT JOIN book_copy bc ON b.isbn = bc.isbn GROUP BY b.isbn");
+        ResultSet resultSet = CrudUtil.execute("SELECT b.title , b.isbn , b.author , b.category , b.publisher , COUNT(bc.copy_id) AS no_of_copies FROM book b LEFT JOIN book_copy bc ON b.isbn = bc.isbn GROUP BY b.isbn");
 
-            ArrayList<BookTM> bookTMArrayList = new ArrayList<>();
+        ArrayList<BookTM> bookTMArrayList = new ArrayList<>();
 
-            while(resultSet.next()){
+        while(resultSet.next()){
 
-                BookTM book = new BookTM(
-                        resultSet.getString(1),
-                        resultSet.getString(2),
-                        resultSet.getString(3),
-                        resultSet.getString(4),
-                        resultSet.getString(5),
-                        resultSet.getInt(6)
-                );
+            BookTM book = new BookTM(
+                    resultSet.getString(1),
+                    resultSet.getString(2),
+                    resultSet.getString(3),
+                    resultSet.getString(4),
+                    resultSet.getString(5),
+                    resultSet.getInt(6)
+            );
 
-                bookTMArrayList.add(book);
-            }
-
-            return bookTMArrayList;
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+            bookTMArrayList.add(book);
         }
+
+        return bookTMArrayList;
+
     }
 
     @Override
@@ -85,47 +126,11 @@ public class BookRepositoryImpl implements BookRepository {
         }
     }
 
-    public boolean saveBookWithCopies(Book book, List<BookCopies> copiesList) {
-
-        try {
-            Connection connection = DBConnection.getInstance().getConnection();
-            connection.setAutoCommit(false);
-
-            boolean isBookSaved = CrudUtil.execute("INSERT INTO book VALUES(?,?,?,?,?)",
-                    book.getIsbn(),
-                    book.getTitle(),
-                    book.getAuthor(),
-                    book.getCategory(),
-                    book.getPublisher()
-            );
-
-            if (isBookSaved) {
-                for (BookCopies copy : copiesList) {
-                    boolean isCopySaved = CrudUtil.execute("INSERT INTO book_copy VALUES(?,?,?,?)",
-                            copy.getCopyId(),
-                            copy.getIsbn(),
-                            copy.getCondition(),
-                            copy.getAvailibility()
-                    );
-                    if (!isCopySaved) {
-                        return false;
-                    }
-                }
-                connection.commit();
-                return true;
-            }
-            return false;
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
-        }
-    }
-
     @Override
-    public List<BookUpdateTM> getUpdateTableData() {
+    public List<BookUpdateTM> getAllBookDetails() {
         try {
 
-            ResultSet resultSet = CrudUtil.execute("SELECT b.title , b.isbn , b.author , b.category , b.publisher , bc.copy_id , bc.condition_status , COUNT(bc.copy_id) OVER(PARTITION BY b.isbn) AS no_of_copies FROM book b LEFT JOIN book_copy bc ON b.isbn = bc.isbn");
+            ResultSet resultSet = CrudUtil.execute("SELECT b.title , b.isbn , b.author , b.category , b.publisher , bc.copy_id , bc.condition_status , COUNT(bc.copy_id) OVER(PARTITION BY b.isbn) AS no_of_copies , bc.availability_status FROM book b LEFT JOIN book_copy bc ON b.isbn = bc.isbn");
 
             ArrayList<BookUpdateTM> updateBookTMArrayList = new ArrayList<>();
 
@@ -139,7 +144,8 @@ public class BookRepositoryImpl implements BookRepository {
                         resultSet.getString(5),
                         resultSet.getString(6),
                         resultSet.getString(7),
-                        resultSet.getInt(8)
+                        resultSet.getInt(8),
+                        resultSet.getString(9)
                 );
 
                 updateBookTMArrayList.add(book);
@@ -152,5 +158,62 @@ public class BookRepositoryImpl implements BookRepository {
         }
     }
 
+    @Override
+    public boolean updateCopies(List<BookUpdateTM> bookDetailList, Connection connection) throws SQLException {
+        for(BookUpdateTM copy : bookDetailList){
+            boolean updated = CrudUtil.execute(
+                        connection,
+                        "UPDATE book_copy SET condition_status  = ? WHERE copy_id = ?",
+                        copy.getCondition(),
+                        copy.getCopyId()
+                );
+
+            if(!updated) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public boolean createCopies(List<BookCopies> copiesList, Connection connection) throws SQLException {
+
+        for (BookCopies copy : copiesList) {
+            boolean isCopySaved = CrudUtil.execute(connection,
+                        "INSERT INTO book_copy VALUES(?,?,?,?)",
+                        copy.getCopyId(),
+                        copy.getIsbn(),
+                        copy.getCondition(),
+                        copy.getAvailibility()
+                );
+
+            if(!isCopySaved){
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public BookDetail issueBookDetails(String copyid) throws SQLException {
+
+        ResultSet resultSet = CrudUtil.execute("SELECT b.title , b.isbn , b.author , b.category , b.publisher , bc.copy_id , bc.condition_status , bc.availability_status FROM book b LEFT JOIN book_copy bc ON b.isbn = bc.isbn WHERE bc.copy_id = ?" , copyid);
+
+        if(resultSet.next()){
+            return new BookDetail(
+                    resultSet.getString(1),
+                    resultSet.getString(2),
+                    resultSet.getString(3),
+                    resultSet.getString(4),
+                    resultSet.getString(5),
+                    resultSet.getString(6),
+                    resultSet.getString(7),
+                    resultSet.getString(8)
+            );
+
+        }
+        return null;
+
+    }
 
 }
