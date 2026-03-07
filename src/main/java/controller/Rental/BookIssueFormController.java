@@ -12,13 +12,14 @@ import javafx.scene.layout.AnchorPane;
 import javafx.util.Duration;
 import model.Books.BookDetail;
 import model.Member;
-import model.TM.Book.BookCart;
+import model.Rental.Rental;
+import model.TM.Book.RentalCart;
 import service.ServiceFactory;
 import service.custom.BookService;
 import service.custom.MemberService;
+import service.custom.RentalService;
 import utill.ServiceType;
 
-import java.net.URL;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
@@ -26,7 +27,6 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.ResourceBundle;
 
 public class BookIssueFormController {
 
@@ -92,27 +92,61 @@ public class BookIssueFormController {
 
     MemberService memService = ServiceFactory.getInstance().getServiceType(ServiceType.MEMBER);
     BookService bookService = ServiceFactory.getInstance().getServiceType(ServiceType.BOOK);
+    RentalService rentalService = ServiceFactory.getInstance().getServiceType(ServiceType.RENTAL);
 
-    ArrayList<BookCart> cartItemArrayList = new ArrayList<>();
+    ArrayList<RentalCart> cartItemArrayList = new ArrayList<>();
 
     @FXML
     void btnAddOnAction(ActionEvent event) {
 
-        if(cmbMemberId.getValue()==null){
-            new Alert(Alert.AlertType.ERROR,"Select Member for book issue ").showAndWait();
-            return;
-        }
+        List<RentalCart> bookList = tbleBookCart.getItems();
 
-        if(cmbBookId.getValue()==null){
-            new Alert(Alert.AlertType.ERROR,"Select book for add to cart ").showAndWait();
-            return;
-        }
+        try{
 
-        try {
+            if(cmbMemberId.getValue()==null){
+                new Alert(Alert.AlertType.ERROR,"Select Member for book issue ").showAndWait();
+                return;
+            }
+
+            int remainingLimit = rentalService.canBuyBookCount(cmbMemberId.getValue().toString() , lblMemType.getText());
+
+            int currentCartSize = cartItemArrayList.size();
+
+            if(currentCartSize >= remainingLimit){
+                new Alert(Alert.AlertType.WARNING,"Limit Reached: The total of your currently borrowed books and items in the cart has reached your membership limit.").show();
+                return;
+            }
+
+            if(cmbBookId.getValue()==null){
+                new Alert(Alert.AlertType.WARNING,"Pleasae Select Book for Add").show();
+                return;
+            }
+
+            if(!lblBookAvailable.getText().equals("Available")){
+                new Alert(Alert.AlertType.ERROR,"This book is not available.").show();
+                return;
+            }
+
+            if(bookList != null){
+                for(RentalCart book : bookList){
+                    if(book.getIsbn().equals(lblBookIsbn.getText())){
+                        new Alert(Alert.AlertType.WARNING,"One of This book is already added.").show();
+                        return;
+                    }
+                }
+            }
+
+
+            if(cmbBookId.getValue()==null){
+                new Alert(Alert.AlertType.ERROR,"Select book for add to cart ").showAndWait();
+                return;
+            }
+
+
             BookDetail detail = bookService.getBookDetailsForIssue(cmbBookId.getValue().toString());
 
             if(detail != null){
-                cartItemArrayList.add(new BookCart(
+                cartItemArrayList.add(new RentalCart(
                         detail.getCopyId(),
                         detail.getTitle(),
                         detail.getCategory(),
@@ -133,7 +167,60 @@ public class BookIssueFormController {
     @FXML
     void btnIssueOnAction(ActionEvent event) {
 
+        if (cartItemArrayList.isEmpty()) {
+            new Alert(Alert.AlertType.WARNING, "please add Books to cart").show();
+            return;
+        }
+
+        List<Rental> rentalList = new ArrayList<>();
+
+        String memberId = cmbMemberId.getValue().toString();
+
+
+
+        try {
+
+            String currentCopyId = rentalService.generateRentalId();
+
+            for (RentalCart bookCart : cartItemArrayList) {
+                rentalList.add(new Rental(
+                        currentCopyId,
+                        memberId,
+                        bookCart.getCopyId(),
+                        LocalDate.now(),
+                        bookCart.getDueDate(),
+                        null,
+                        "Active"
+                ));
+
+                int idNum = Integer.parseInt(currentCopyId.substring(1));
+                idNum++;
+                currentCopyId = String.format("R%05d", idNum);
+
+            }
+
+            List<RentalCart> bookList = tbleBookCart.getItems();
+
+            boolean isSaved = rentalService.addRentalandUpdateCopies(rentalList, bookList);
+
+            if (isSaved) {
+                new Alert(Alert.AlertType.INFORMATION, "Books Issued Successfully!").showAndWait();
+                cartItemArrayList.clear();
+                clearMemberFields();
+                clearBookFields();
+                tbleBookCart.setItems(FXCollections.observableArrayList(cartItemArrayList));
+            }else {
+                new Alert(Alert.AlertType.ERROR, "Failed to issue books. Transaction Rolled Back.").showAndWait();
+            }
+
+        } catch(SQLException e){
+            new Alert(Alert.AlertType.ERROR, "System Error" + e.getMessage()).show();
+        }
+
+
     }
+
+
 
 
     private void loadDateAndTime(){
@@ -168,13 +255,20 @@ public class BookIssueFormController {
         loadMemberID();
 
         cmbMemberId.getSelectionModel().selectedItemProperty().addListener((observableValue, o, newValue) -> {
-            setMemberDetailesToField((String) newValue);
-            cartItemArrayList.clear();
-            tbleBookCart.setItems(FXCollections.observableArrayList(cartItemArrayList));
+            if(newValue != null){
+                setMemberDetailesToField((String) newValue);
+                clearBookFields();
+                cartItemArrayList.clear();
+                tbleBookCart.setItems(FXCollections.observableArrayList(cartItemArrayList));
+
+            }
+
         });
 
         cmbBookId.getSelectionModel().selectedItemProperty().addListener((observableValue, o, newValue) -> {
-            setBookDetailesToField((String) newValue);
+            if(newValue != null){
+                setBookDetailesToField((String) newValue);
+            }
         });
     }
 
@@ -235,4 +329,19 @@ public class BookIssueFormController {
     }
 
 
+    public void clearMemberFields(){
+        cmbMemberId.setValue(null);
+        lblMemName.setText("");
+        lblMemType.setText("");
+        lblMemExpDate.setText("");
+        lblMemStatus.setText("");
+    }
+
+    public void clearBookFields(){
+        cmbBookId.setValue(null);
+        lblBookTitle.setText("");
+        lblBookIsbn.setText("");
+        lblBookCondition.setText("");
+        lblBookAvailable.setText("");
+    }
 }

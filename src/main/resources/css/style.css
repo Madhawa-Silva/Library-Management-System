@@ -42,4 +42,80 @@
     -fx-padding: 0 0 0 50;
 }
 
+/* DatePicker සඳහා modern look එකක් */
+.date-picker {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dcdde1;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
 
+.date-picker > .text-field {
+    -fx-background-color: transparent;
+    -fx-padding: 5px;
+}
+
+.date-picker > .button {
+    -fx-background-color: transparent;
+}
+
+.date-picker > .button > .arrow {
+    -fx-background-color: #3498db; /* Calendar icon එකේ පැහැය */
+}
+
+/* ComboBox සඳහා modern look එකක් */
+.combo-box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dcdde1;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 2px;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2f3640;
+}
+
+.combo-box:hover {
+    -fx-border-color: #3498db; /* Mouse එක උඩට ගිය විට නිල් පාට වේ */
+}
+
+.combo-box > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box > .arrow-button > .arrow {
+    -fx-background-color: #3498db;
+}
+
+/* Table එක ඇතුළේ ඇති විට නිවැරදිව පෙනීමට */
+.table-cell .date-picker,
+.table-cell .combo-box {
+    -fx-pref-width: 1000px; /* Cell එකේ සම්පූර්ණ ඉඩ ගැනීමට */
+    -fx-background-insets: 0;
+}
+
+/* DatePicker එකේ සම්පූර්ණ උස සහ font size එක අඩු කිරීම */
+.date-picker {
+    -fx-pref-height: 25px; /* උස අඩු කිරීමට (සාමාන්‍යයෙන් 30-35px තියෙන්නේ) */
+    -fx-font-size: 11px;   /* අකුරු වල ප්‍රමාණය */
+    -fx-max-width: 150px;  /* ඔබට අවශ්‍ය උපරිම පළල මෙතැනින් දෙන්න */
+}
+
+/* DatePicker එක ඇතුළේ ඇති Text Field එකේ padding අඩු කිරීම */
+.date-picker > .text-field {
+    -fx-padding: 2px 5px 2px 5px; /* top, right, bottom, left */
+    -fx-background-insets: 0;
+}
+
+/* දකුණු පස ඇති Calendar Icon (Arrow Button) එකේ ප්‍රමාණය අඩු කිරීම */
+.date-picker > .arrow-button {
+    -fx-padding: 0 5px 0 5px;
+}
+
+.date-picker > .arrow-button > .arrow {
+    -fx-shape: "M 0 0 h 7 v 1 h -7 Z M 0 2 h 7 v 1 h -7 Z M 0 4 h 7 v 1 h -7 Z"; /* Icon එක සරල කිරීම හෝ ප්‍රමාණය වෙනස් කිරීම */
+    -fx-scale-x: 0.8; /* Icon එකේ පළල 20% කින් අඩු කිරීම */
+    -fx-scale-y: 0.8; /* Icon එකේ උස 20% කින් අඩු කිරීම */
+}

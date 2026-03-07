@@ -2,6 +2,7 @@ package repository;
 
 import repository.custom.impl.BookRepositoryImpl;
 import repository.custom.impl.MemberRepositoryImpl;
+import repository.custom.impl.RentalRepositoryImpl;
 import utill.RepositoryType;
 
 public class RepositoryFactory {
@@ -21,6 +22,8 @@ public class RepositoryFactory {
                 return (T) new MemberRepositoryImpl();
             case BOOK:
                 return (T) new BookRepositoryImpl();
+            case RENTAL:
+                return (T) new RentalRepositoryImpl();
             default:
                 return null;
         }

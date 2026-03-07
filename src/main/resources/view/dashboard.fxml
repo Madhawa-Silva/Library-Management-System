@@ -12,7 +12,7 @@
 <AnchorPane prefHeight="753.0" prefWidth="1113.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardController">
    <children>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#dee7ee" height="753.0" stroke="TRANSPARENT" strokeType="INSIDE" width="212.0" />
-      <JFXButton fx:id="btnMembers" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="7.0" layoutX="20.0" layoutY="164.0" onAction="#btnMembersOnAction" prefHeight="35.0" prefWidth="173.0" style="-fx-background-color: #26262c;" stylesheets="@../css/style.css" text="Members" textFill="WHITE">
+      <JFXButton fx:id="btnMembers" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="7.0" layoutX="20.0" layoutY="164.0" onAction="#btnMembersOnAction" prefHeight="35.0" prefWidth="173.0" style="-fx-background-color: #26262c; -fx-border-radius: 15;" stylesheets="@../css/style.css" text="Members" textFill="WHITE">
          <font>
             <Font name="System Bold Italic" size="16.0" />
          </font>

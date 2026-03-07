@@ -1,0 +1,52 @@
+/* TableView එකේ මූලික පසුබිම */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-padding: 5px;
+}
+
+/* Header කොටස (තීරු වල නම් ඇති තීරුව) */
+.table-view .column-header-background {
+    -fx-background-color: #f4f7f9;
+    -fx-background-radius: 8px 8px 0px 0px;
+    -fx-padding: 0 0 5 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 40px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #2c3e50;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Table Cells (දත්ත ඇති කොටු) */
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 35px;
+    -fx-border-color: transparent transparent #f1f1f1 transparent;
+}
+
+/* Mouse එක ගෙනියන විට Row එකේ පැහැය වෙනස් වීම (Hover Effect) */
+.table-row-cell:hover {
+    -fx-background-color: #f0f7ff;
+}
+
+/* Row එකක් select කළ විට ලැබෙන පැහැය */
+.table-row-cell:selected {
+    -fx-background-color: #3498db;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+/* හිස් තැන් ඉවත් කිරීම */
+.table-view .placeholder .label {
+    -fx-text-fill: #95a5a6;
+}

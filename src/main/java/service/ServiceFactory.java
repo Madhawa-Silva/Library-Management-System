@@ -1,7 +1,9 @@
 package service;
 
+import service.custom.RentalService;
 import service.custom.impl.BookServiceImpl;
 import service.custom.impl.MemberServiceImpl;
+import service.custom.impl.RentalServiceImpl;
 import utill.ServiceType;
 
 public class ServiceFactory {
@@ -21,6 +23,8 @@ public class ServiceFactory {
                 return (T) new MemberServiceImpl();
             case BOOK:
                 return (T) new BookServiceImpl();
+            case RENTAL:
+                return (T) new RentalServiceImpl();
             default:
                 return null;
         }

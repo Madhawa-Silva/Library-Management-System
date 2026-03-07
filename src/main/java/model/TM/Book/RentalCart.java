@@ -13,7 +13,7 @@ import java.time.LocalDate;
 @Data
 @ToString
 
-public class BookCart {
+public class RentalCart {
     String copyId;
     String title;
     String category;

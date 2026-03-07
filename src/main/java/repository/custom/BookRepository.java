@@ -19,4 +19,7 @@ public interface BookRepository extends CrudRepository<Book, String> {
     boolean createCopies(List<BookCopies> copiesList , Connection connection) throws SQLException;
 
     BookDetail issueBookDetails(String copyid) throws SQLException;
+
+
+
 }
